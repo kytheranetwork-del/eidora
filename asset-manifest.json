@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/eidora/static/css/main.35b73d06.css",
+    "main.js": "/eidora/static/js/main.af3f982f.js",
+    "static/js/453.b9e55804.chunk.js": "/eidora/static/js/453.b9e55804.chunk.js",
+    "index.html": "/eidora/index.html",
+    "main.35b73d06.css.map": "/eidora/static/css/main.35b73d06.css.map",
+    "main.af3f982f.js.map": "/eidora/static/js/main.af3f982f.js.map",
+    "453.b9e55804.chunk.js.map": "/eidora/static/js/453.b9e55804.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.35b73d06.css",
+    "static/js/main.af3f982f.js"
+  ]
+}
