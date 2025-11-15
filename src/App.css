@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #222, #050505);
+  color: #f5f5f5;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.title {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #0ff;
+}
+
+.game-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* -------------------------------
+   TETRIS BOARD
+-------------------------------- */
+.board-wrapper {
+  position: relative;
+}
+
+.board {
+  background: #000;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #111;
+}
+
+.cell[data-ghost="true"] {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* -------------------------------
+   SIDE PANEL → 2 SÜTUN DÜZEN
+-------------------------------- */
+.side-panel {
+  min-width: 260px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 sütun */
+  gap: 12px;
+  align-items: start;
+}
+
+/* Panel kutuları */
+.panel {
+  background: #161616;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.2);
+}
+
+.panel-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Controls paneli tek sütun kaplasın */
+.panel.controls {
+  grid-column: span 1;
+}
+
+/* Eğer controls'u daha geniş istiyorsan:
+.panel.controls { grid-column: span 2; }
+*/
+
+/* -------------------------------
+   NEXT (Sıradaki Blok)
+-------------------------------- */
+.mini-board {
+  background: #111;
+  display: inline-block;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.mini-row {
+  display: flex;
+}
+
+.mini-cell {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #222;
+}
+
+/* -------------------------------
+   Controls Text
+-------------------------------- */
+.controls ul {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.controls li {
+  margin-bottom: 3px;
+}
+
+/* -------------------------------
+   Game Over
+-------------------------------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay-box {
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+.overlay-box h2 {
+  margin: 0 0 10px;
+}
+
+/* -------------------------------
+   Mobile Layout
+-------------------------------- */
+@media (max-width: 700px) {
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .side-panel {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .board {
+    transform: scale(0.9);
+  }
+}
